@@ -28,6 +28,19 @@ export const metadata: Metadata = {
   title: "Vanshika Kadian",
   description:
     "CS + Cognitive Science @ Michigan State. I build ML pipelines, multi-agent AI, and backend infrastructure. Graduating May 2026.",
+  openGraph: {
+    title: "Vanshika Kadian",
+    description:
+      "CS + Cognitive Science @ Michigan State. I build ML pipelines, multi-agent AI, and backend infrastructure. Graduating May 2026.",
+    url: "https://vanshikadian.vercel.app/",
+    images: [
+      {
+        url: "https://vanshikadian.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
