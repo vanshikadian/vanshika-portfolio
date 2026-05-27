@@ -2,9 +2,36 @@
 
 import { motion } from "framer-motion";
 import { projects } from "@/lib/data";
+import type { Project } from "@/lib/data";
 
 const featured = projects.find((p) => p.featured)!;
 const grid = projects.filter((p) => !p.featured);
+
+function ProjectShell({
+  project,
+  className,
+  children,
+}: {
+  project: Project;
+  className: string;
+  children: React.ReactNode;
+}) {
+  if (project.liveUrl) {
+    return (
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.title}`}
+        className={className}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return <div className={className}>{children}</div>;
+}
 
 export default function Projects() {
   return (
@@ -31,10 +58,9 @@ export default function Projects() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="mb-4"
         >
-          <motion.div
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.3 }}
-            className="relative bg-near-black rounded-2xl overflow-hidden group"
+          <ProjectShell
+            project={featured}
+            className="block relative bg-near-black rounded-2xl overflow-hidden group"
           >
             {/* Subtle dot-grid texture */}
             <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
@@ -86,15 +112,15 @@ export default function Projects() {
                 </div>
 
                 <div className="flex items-center gap-2 text-sienna font-instrument text-sm group-hover:gap-3 transition-all duration-300">
-                  <span>View project</span>
+                  <span>{featured.liveUrl ? "Open live project" : "View project"}</span>
                   <span className="text-lg leading-none">↗</span>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </ProjectShell>
         </motion.div>
 
-        {/* Grid — 4 projects, numbered editorial style */}
+        {/* Grid — numbered editorial style */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
           {grid.map((project, i) => (
             <motion.div
@@ -104,43 +130,47 @@ export default function Projects() {
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -3 }}
-              className="group relative bg-parchment-dark rounded-2xl p-7 md:p-8 overflow-hidden"
             >
-              {/* Number */}
-              <span className="absolute top-7 right-8 font-cormorant italic text-near-black/10 text-5xl leading-none select-none">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-
-              {/* Tag */}
-              <div className="inline-flex items-center px-2.5 py-[3px] rounded-full bg-sienna/8 text-sienna text-[11px] font-instrument mb-5">
-                {project.tag}
-              </div>
-
-              <h3
-                className="font-cormorant italic text-near-black mb-3 pr-10"
-                style={{ fontSize: "clamp(20px, 2.2vw, 26px)", lineHeight: 1.15 }}
+              <ProjectShell
+                project={project}
+                className="block h-full group relative bg-parchment-dark rounded-2xl p-7 md:p-8 overflow-hidden"
               >
-                {project.title}
-              </h3>
+                {/* Number */}
+                <span className="absolute top-7 right-8 font-cormorant italic text-near-black/10 text-5xl leading-none select-none">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
 
-              <p className="font-instrument text-muted text-[13px] leading-relaxed mb-6">
-                {project.description}
-              </p>
+                {/* Tag */}
+                <div className="inline-flex items-center px-2.5 py-[3px] rounded-full bg-sienna/8 text-sienna text-[11px] font-instrument mb-5">
+                  {project.tag}
+                </div>
 
-              {/* Tech */}
-              <div className="flex flex-wrap gap-1.5">
-                {project.tech.map((t) => (
-                  <span key={t}
-                    className="px-2.5 py-0.5 rounded-full border border-near-black/10 text-near-black/45 text-[11px] font-instrument">
-                    {t}
-                  </span>
-                ))}
-              </div>
+                <h3
+                  className="font-cormorant italic text-near-black mb-3 pr-10"
+                  style={{ fontSize: "clamp(20px, 2.2vw, 26px)", lineHeight: 1.15 }}
+                >
+                  {project.title}
+                </h3>
 
-              {/* Hover arrow */}
-              <div className="absolute bottom-7 right-8 text-near-black/0 group-hover:text-sienna transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-lg">
-                ↗
-              </div>
+                <p className="font-instrument text-muted text-[13px] leading-relaxed mb-6">
+                  {project.description}
+                </p>
+
+                {/* Tech */}
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tech.map((t) => (
+                    <span key={t}
+                      className="px-2.5 py-0.5 rounded-full border border-near-black/10 text-near-black/45 text-[11px] font-instrument">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Hover arrow */}
+                <div className="absolute bottom-7 right-8 text-near-black/0 group-hover:text-sienna transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-lg">
+                  ↗
+                </div>
+              </ProjectShell>
             </motion.div>
           ))}
         </div>

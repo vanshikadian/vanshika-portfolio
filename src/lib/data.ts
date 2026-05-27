@@ -4,6 +4,7 @@ export type Project = {
   title: string;
   description: string;
   tech: string[];
+  liveUrl?: string;
   featured?: boolean;
   badge?: string;
   longDescription?: string;
@@ -46,10 +47,29 @@ export const projects: Project[] = [
   {
     id: "embedding-search",
     tag: "Search · Embeddings",
-    title: "Embedding Similarity Search Engine",
+    title: "Semantic Search Engine",
     description:
-      "Vector indexing over 100K embeddings with FAISS for sub-second semantic queries.",
-    tech: ["PyTorch", "FAISS", "Python"],
+      "Live semantic search app for natural-language retrieval, using embeddings to rank results by meaning instead of exact keyword overlap.",
+    tech: ["Python", "Embeddings", "Vector Search", "Vercel"],
+    liveUrl: "https://semantic-search-engine-t8ld.vercel.app/",
+  },
+  {
+    id: "spreadlab",
+    tag: "Data App · Analytics",
+    title: "SpreadLab",
+    description:
+      "Interactive Streamlit workspace for spreadsheet-style analysis, quick exploration, and lightweight data workflows in the browser.",
+    tech: ["Python", "Streamlit", "Pandas", "Data Viz"],
+    liveUrl: "https://vanshikadian-spreadlab.streamlit.app/",
+  },
+  {
+    id: "churner",
+    tag: "ML · Customer Analytics",
+    title: "Churner",
+    description:
+      "Customer churn analytics app that turns retention signals into an interactive product experience for exploring churn risk and business drivers.",
+    tech: ["Machine Learning", "React", "Analytics", "Vercel"],
+    liveUrl: "https://churner-two.vercel.app/",
   },
   {
     id: "nfl-draft",

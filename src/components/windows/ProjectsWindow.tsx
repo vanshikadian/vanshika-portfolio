@@ -32,10 +32,35 @@ const PROJECTS = [
     featured: false,
     name: "Embedding-Based Similarity Search Engine",
     subtitle: "Personal Project",
-    tech: ["Python", "PyTorch", "FAISS"],
+    tech: ["Python", "Embeddings", "Vector Search", "Vercel"],
+    liveUrl: "https://semantic-search-engine-t8ld.vercel.app/",
     desc: [
-      "Implemented vector indexing over 100K+ embeddings using FAISS, enabling sub-second cosine similarity queries across high-dimensional datasets.",
-      "Built ingestion, evaluation, and benchmarking workflows to measure retrieval performance.",
+      "Built a live semantic search app that ranks results by meaning instead of exact keyword overlap.",
+      "Implemented embedding-based retrieval workflows for natural-language querying and fast result exploration.",
+    ],
+  },
+  {
+    id: "spreadlab",
+    featured: false,
+    name: "SpreadLab",
+    subtitle: "Personal Project",
+    tech: ["Python", "Streamlit", "Pandas", "Data Viz"],
+    liveUrl: "https://vanshikadian-spreadlab.streamlit.app/",
+    desc: [
+      "Created an interactive Streamlit workspace for spreadsheet-style data analysis and quick browser-based exploration.",
+      "Designed lightweight workflows for loading, inspecting, and visualizing tabular data without a heavy analytics setup.",
+    ],
+  },
+  {
+    id: "churner",
+    featured: false,
+    name: "Churner",
+    subtitle: "Personal Project",
+    tech: ["Machine Learning", "React", "Analytics", "Vercel"],
+    liveUrl: "https://churner-two.vercel.app/",
+    desc: [
+      "Built a customer churn analytics app that turns retention signals into an interactive product experience.",
+      "Focused the interface on exploring churn risk, business drivers, and model-informed retention insights.",
     ],
   },
   {
@@ -159,6 +184,21 @@ export default function ProjectsWindow() {
                           {t}
                         </span>
                       ))}
+                      {"liveUrl" in p && p.liveUrl && (
+                        <a
+                          href={p.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-0.5 rounded text-[11.5px] transition-colors"
+                          style={{
+                            background: "rgba(255,255,255,0.08)",
+                            color: "rgba(255,255,255,0.78)",
+                            border: "1px solid rgba(255,255,255,0.14)",
+                          }}
+                        >
+                          Open live app ↗
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.div>
