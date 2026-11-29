@@ -33,24 +33,40 @@ export default function ResumeWindow() {
       <div className="text-center">
         <p className="font-cormorant italic text-white text-[18px] mb-1">Kadian_Vanshika_Resume.pdf</p>
         <p className="font-instrument text-[12px]" style={{ color: "rgba(255,255,255,0.28)" }}>
-          last updated: march 2026
+          last updated: nov 2026
         </p>
       </div>
 
-      <motion.a
-        href="/resume.pdf"
-        download
-        whileHover={{ scale: 1.03 }}
-        whileTap={{ scale: 0.97 }}
-        className="flex items-center gap-2 px-7 py-3 rounded-full font-instrument text-[14px] font-medium transition-colors"
-        style={{
-          background: "rgba(255,255,255,0.1)",
-          color: "rgba(255,255,255,0.9)",
-          border: "1px solid rgba(255,255,255,0.18)",
-        }}
-      >
-        Download Resume ↓
-      </motion.a>
+      <div className="flex flex-col gap-3 w-full items-center">
+        <motion.a
+          href="/resume-ds.pdf"
+          download
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          className="flex items-center gap-2 px-7 py-3 rounded-full font-instrument text-[14px] font-medium transition-colors"
+          style={{
+            background: "rgba(255,255,255,0.1)",
+            color: "rgba(255,255,255,0.9)",
+            border: "1px solid rgba(255,255,255,0.18)",
+          }}
+        >
+          Data Science Resume ↓
+        </motion.a>
+        <motion.a
+          href="/resume-quant.pdf"
+          download
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          className="flex items-center gap-2 px-7 py-3 rounded-full font-instrument text-[14px] font-medium transition-colors"
+          style={{
+            background: "rgba(255,255,255,0.06)",
+            color: "rgba(255,255,255,0.7)",
+            border: "1px solid rgba(255,255,255,0.12)",
+          }}
+        >
+          Quant Resume ↓
+        </motion.a>
+      </div>
 
       <div className="flex gap-5 mt-1">
         {[

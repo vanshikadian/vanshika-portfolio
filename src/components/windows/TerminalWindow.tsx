@@ -8,25 +8,26 @@ type Line = { type: "prompt" | "output" | "error" | "blank"; text: string };
 const INTRO: Array<{ type: "cmd" | "out" | "blank"; text?: string }> = [
   { type: "cmd",  text: "whoami" },
   { type: "out",  text: "vanshika kadian" },
-  { type: "out",  text: "cs + cognitive science @ michigan state · honors college" },
+  { type: "out",  text: "ms data science @ michigan state · computer science undergrad" },
   { type: "blank" },
   { type: "cmd",  text: "cat status.txt" },
   { type: "out",  text: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━" },
   { type: "out",  text: "status:      open to work ✓" },
-  { type: "out",  text: "graduating:  may 2026" },
-  { type: "out",  text: "seeking:     swe · mle · data engineering" },
-  { type: "out",  text: "location:    east lansing → open to relocate" },
-  { type: "out",  text: "sponsorship: requires opt / h-1b" },
+  { type: "out",  text: "graduating:  b.s. computer science may 2026 · m.s. data science may 2028" },
+  { type: "out",  text: "seeking:     summer 2027 internships" },
+  { type: "out",  text: "focus:       data science · applied ml · quant research · forward deployed" },
+  { type: "out",  text: "location:    east lansing · open to relocate" },
   { type: "out",  text: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━" },
   { type: "blank" },
   { type: "cmd",  text: "ls internships/" },
   { type: "out",  text: "bosch/          waggoner-financial/" },
-  { type: "out",  text: "elsamex/        kohler-capstone/" },
+  { type: "out",  text: "msu-research/   elsamex/        kohler-capstone/" },
   { type: "blank" },
   { type: "cmd",  text: "ls projects/" },
-  { type: "out",  text: "multi-agent-ai/     model-serving-api/" },
-  { type: "out",  text: "similarity-search/  nfl-draft-prediction/" },
-  { type: "out",  text: "vehicle-classifier/" },
+  { type: "out",  text: "spreadlab/           cmg-earnings-nlp/" },
+  { type: "out",  text: "churner/             revenuedesk/" },
+  { type: "out",  text: "semantic-search/     codenet-similarity/" },
+  { type: "out",  text: "behavioral-health/   patient-matching/" },
   { type: "blank" },
   { type: "cmd",  text: "cat contact.txt" },
   { type: "out",  text: "email:    kadianva@msu.edu" },
@@ -78,10 +79,10 @@ const RESPONSES: Record<string, string[]> = {
     "  ls            — list stuff",
   ],
   skills: [
-    "ml & ai    PyTorch · TensorFlow · FAISS · LLMs · Multi-Agent AI · RAG",
-    "backend    FastAPI · Nest.js · GraphQL · Django · React · TypeScript",
-    "data/infra PostgreSQL · Redis · Docker · Azure · Databricks · CI/CD",
-    "languages  Python · C++ · SQL · JavaScript · R",
+    "stats      Regression · Time Series · Cointegration · GARCH · Kalman · VaR",
+    "ml & nlp   PyTorch · Scikit-learn · LLMs · FinBERT · FAISS · RAG",
+    "data eng   PostgreSQL · DuckDB · Redis · Docker · Azure · Databricks",
+    "software   Python · SQL · R · TypeScript · FastAPI · Next.js",
   ],
   contact: [
     "email    kadianva@msu.edu",
@@ -89,23 +90,23 @@ const RESPONSES: Record<string, string[]> = {
     "linkedin linkedin.com/in/vanshika-kadian",
   ],
   "cat resume": [
-    "Vanshika Kadian — Systems Engineer",
+    "Vanshika Kadian — Data Scientist",
     "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-    "Education   B.S. CS + Cog Sci @ MSU · GPA 3.8 · May 2026",
-    "Experience  Bosch · Waggoner Financial · Kohler · Elsamex",
-    "            ML pipelines · GraphQL APIs · Multi-Agent AI",
-    "Status      Open to full-time · OPT/H-1B required",
+    "Education   M.S. Data Science @ MSU · B.S. CS + Cog Sci · GPA 3.8",
+    "Experience  Bosch · Waggoner Financial · JMC Research · Kohler · Elsamex",
+    "            ML pipelines · NLP · quant research · multi-agent AI",
+    "Status      seeking summer 2027 internships",
   ],
   ls: [
     "about.txt    experience.md    projects/    skills.txt    resume.pdf",
   ],
   "ls -la": [
     "total 5",
-    "drwxr-xr-x  about.txt       2.1K  Mar 2026",
-    "drwxr-xr-x  experience.md   4.3K  Mar 2026",
+    "drwxr-xr-x  about.txt       2.1K  Nov 2026",
+    "drwxr-xr-x  experience.md   4.3K  Nov 2026",
     "drwxr-xr-x  projects/       <DIR>",
-    "drwxr-xr-x  skills.txt      1.8K  Mar 2026",
-    "-rw-r--r--  resume.pdf      897K  Mar 2026",
+    "drwxr-xr-x  skills.txt      1.8K  Nov 2026",
+    "-rw-r--r--  resume.pdf      897K  Nov 2026",
   ],
 };
 
@@ -172,7 +173,7 @@ export default function TerminalWindow({ isOpen }: TerminalWindowProps) {
     } else if (RESPONSES[cmd]) {
       response = RESPONSES[cmd].map((t) => ({ type: "output" as const, text: t }));
     } else if (cmd === "whoami") {
-      response = [{ type: "output", text: "vanshika kadian — cs + cognitive science @ msu" }];
+      response = [{ type: "output", text: "vanshika kadian — ms data science @ msu" }];
     } else if (cmd === "date") {
       response = [{ type: "output", text: new Date().toLocaleString() }];
     } else if (cmd === "pwd") {

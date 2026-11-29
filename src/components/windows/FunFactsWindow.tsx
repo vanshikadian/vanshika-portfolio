@@ -2,8 +2,10 @@
 
 const FACTS = [
   { emoji: "🏊", text: "national-level competitive swimmer" },
-  { emoji: "🏠", text: "resident assistant — mentor for 50 students" },
-  { emoji: "📱", text: "built an app that 20,000 people used before i graduated" },
+  // TODO(vanshika): confirm wording for new role below
+  { emoji: "🏠", text: "graduate assistant, assistant community director supervising resident assistants at msu" },
+  // TODO(vanshika): confirm app user count before showing this
+  // { emoji: "📱", text: "built an app that 20,000 people used before i graduated" },
   { emoji: "🎓", text: "7 semesters. 7x dean's list. no exceptions." },
   { emoji: "🧠", text: "cognitive science minor — because i find how people think fascinating" },
   { emoji: "🌍", text: "originally from india, studying in michigan" },

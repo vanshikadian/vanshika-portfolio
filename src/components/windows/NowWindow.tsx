@@ -17,10 +17,10 @@ export default function NowWindow() {
         </p>
         <div className="h-px w-full mb-3" style={{ background: "rgba(255,255,255,0.08)" }} />
         <ul className="space-y-2">
-          <li>🎓&nbsp; finishing senior year @ msu</li>
-          <li>💼&nbsp; finishing kohler co. capstone: multi-agent AI for supply chain</li>
-          <li>📬&nbsp; actively applying to full-time roles (may 2026 start)</li>
-          <li>📍&nbsp; east lansing · open to relocating after graduation</li>
+          <li>🎓&nbsp; starting ms data science @ msu</li>
+          <li>💼&nbsp; wrapping up kohler co. capstone: multi-agent AI for supply chain</li>
+          <li>📬&nbsp; seeking summer 2027 internships: data science, applied ml, quant research, forward deployed</li>
+          <li>📍&nbsp; east lansing · open to relocate</li>
         </ul>
       </div>
 
@@ -58,7 +58,7 @@ export default function NowWindow() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-400" />
             </span>
-            <span>open to work · available may 2026</span>
+            <span>open to work · summer 2027 internships</span>
           </div>
           <a href="mailto:kadianva@msu.edu" className="block hover:text-white transition-colors" style={{ color: "rgba(255,255,255,0.5)" }}>
             📧&nbsp; kadianva@msu.edu

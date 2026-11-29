@@ -5,90 +5,160 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const PROJECTS = [
   {
-    id: "kohler",
-    featured: true,
-    name: "Multi-Agent AI for Supply Chain Optimization",
-    subtitle: "Kohler Co. Capstone",
-    tech: ["Python", "FastAPI", "Azure", "Databricks", "React"],
-    desc: [
-      "Designed a multi-agent architecture where AI agents coordinate to optimize Economic Order Quantity, reorder decisions, and purchasing tradeoffs across complex supply chain workflows.",
-      "Built agent communication, blackboard memory, conflict detection, and judge-agent logic for multi-pass negotiation. Integrated enterprise data from Microsoft Fabric, Azure OneLake, and Databricks.",
-      "Delivered a React dashboard + Microsoft Teams interface exposing agent outputs and decision traces. Projected to reduce buyer analysis time by 40%.",
-    ],
-  },
-  {
-    id: "serving",
-    featured: false,
-    name: "Real-Time Model Serving API",
-    subtitle: "Personal Project",
-    tech: ["FastAPI", "Redis", "Docker", "Python"],
-    desc: [
-      "Built a low-latency inference API with request batching, Redis caching, and Docker containerization. 40% response time reduction under concurrent load.",
-      "Added health checks, structured logging, and load testing scripts for production readiness.",
-    ],
-  },
-  {
-    id: "search",
-    featured: false,
-    name: "Embedding-Based Similarity Search Engine",
-    subtitle: "Personal Project",
-    tech: ["Python", "Embeddings", "Vector Search", "Vercel"],
-    liveUrl: "https://semantic-search-engine-t8ld.vercel.app/",
-    desc: [
-      "Built a live semantic search app that ranks results by meaning instead of exact keyword overlap.",
-      "Implemented embedding-based retrieval workflows for natural-language querying and fast result exploration.",
-    ],
-  },
-  {
     id: "spreadlab",
-    featured: false,
+    featured: true,
     name: "SpreadLab",
-    subtitle: "Personal Project",
-    tech: ["Python", "Streamlit", "Pandas", "Data Viz"],
-    liveUrl: "https://vanshikadian-spreadlab.streamlit.app/",
+    subtitle: "Quant Research",
+    tech: ["Python", "Streamlit", "statsmodels", "GARCH", "Kalman Filter"],
     desc: [
-      "Created an interactive Streamlit workspace for spreadsheet-style data analysis and quick browser-based exploration.",
-      "Designed lightweight workflows for loading, inspecting, and visualizing tabular data without a heavy analytics setup.",
+      "Statistical arbitrage research platform for energy and commodity futures pairs.",
+      "Cointegration tests, Kalman hedge ratios and GARCH built from scratch. Walk-forward backtesting with no in-sample contamination.",
+      "VaR and CVaR risk analytics. Full research pipeline from signal to risk report.",
     ],
+    links: {
+      live: "https://vanshikadian-spreadlab.streamlit.app/",
+      repo: "https://github.com/vanshikadian/spreadlab",
+    },
+  },
+  {
+    id: "cmg-earnings-nlp",
+    featured: false,
+    name: "CMG Earnings NLP",
+    subtitle: "NLP · Finance",
+    tech: ["Python", "FinBERT", "Transformers", "Pandas"],
+    desc: [
+      "FinBERT pipeline over seven quarters of Chipotle earnings calls, testing whether management tone predicts traffic.",
+      "Q&A sentiment led next-quarter transactions (r approx 0.87). Note: seven-quarter sample is small.",
+      "Equity memo in the repo.",
+    ],
+    links: {
+      repo: "https://github.com/vanshikadian/cmg-earnings-nlp",
+    },
   },
   {
     id: "churner",
     featured: false,
-    name: "Churner",
-    subtitle: "Personal Project",
-    tech: ["Machine Learning", "React", "Analytics", "Vercel"],
-    liveUrl: "https://churner-two.vercel.app/",
+    name: "ChurnShield",
+    subtitle: "ML · Product",
+    tech: ["FastAPI", "PostgreSQL", "Redis", "scikit-learn", "Python"],
     desc: [
-      "Built a customer churn analytics app that turns retention signals into an interactive product experience.",
-      "Focused the interface on exploring churn risk, business drivers, and model-informed retention insights.",
+      "Churn prediction and intervention system.",
+      "Gradient boosting plus Thompson sampling to personalize retention actions without retraining.",
+    ],
+    links: {
+      repo: "https://github.com/vanshikadian/churner",
+    },
+  },
+  {
+    id: "skincare",
+    featured: false,
+    name: "Skincare: Price vs Ingredients",
+    subtitle: "Data Analysis",
+    tech: ["Python", "Pandas", "Statsmodels", "Regression"],
+    // TODO(vanshika): add the finding and method in one line in desc below
+    desc: [
+      "Does Sephora skincare price predict rating once ingredients are controlled for?",
+    ],
+    links: {
+      repo: "https://github.com/vanshikadian/skincare-price-vs-ingredients",
+    },
+  },
+  {
+    id: "revenuedesk",
+    featured: false,
+    name: "RevenueDesk",
+    subtitle: "Data Engineering",
+    tech: ["FastAPI", "DuckDB", "htmx", "LLMs", "Python"],
+    desc: [
+      "Account risk monitoring platform.",
+      "Signal engine over CRM and usage data, LLM-written next actions, Slack alerts.",
+    ],
+    links: {
+      live: "https://revenuedesk.onrender.com",
+      repo: "https://github.com/vanshikadian/revenuedesk",
+    },
+  },
+  {
+    id: "kohler",
+    featured: true,
+    name: "Kohler Multi-Agent Supply Chain",
+    subtitle: "Capstone · Kohler Co.",
+    tech: ["Python", "FastAPI", "Azure Databricks", "Microsoft Fabric", "Multi-Agent AI"],
+    desc: [
+      "Multi-agent supply chain system using blackboard-style agent memory and conflict detection.",
+      "Azure Databricks and Microsoft Fabric data integration, FastAPI orchestration, React + Teams dashboard.",
+      "Projected to reduce buyer analysis time by 40%.",
     ],
   },
   {
-    id: "nfl",
+    id: "behavioral-health",
     featured: false,
-    name: "NFL Draft Success Prediction",
-    subtitle: "Personal Project",
-    tech: ["Python", "MongoDB", "Scikit-learn", "Pandas"],
+    name: "Behavioral Health FHIR Pipeline",
+    subtitle: "Health · NLP",
+    tech: ["Python", "FHIR R4", "LLMs", "NLP"],
     desc: [
-      "Engineered and merged 100K+ records across college performance, combine metrics, and career outcomes from 2000–2024.",
-      "Built predictive models forecasting draft success using cross-validation, feature selection, and multi-source data integration.",
+      "Synthetic transcripts to SOAP/DAP notes with payer-style audit.",
+      "Validated FHIR R4 bundle output. LLM limited to the language step only.",
     ],
+    links: {
+      repo: "https://github.com/vanshikadian/behavioral-health-fhir-pipeline",
+    },
   },
   {
-    id: "vehicle",
+    id: "semantic-search",
     featured: false,
-    name: "Vehicle Classification ML Pipeline",
-    subtitle: "Personal Project",
-    tech: ["PyTorch", "TensorFlow", "Python", "ResNet"],
+    name: "Semantic Search Engine",
+    subtitle: "Search · NLP",
+    tech: ["Python", "Sentence Transformers", "FAISS", "FastAPI", "Next.js"],
     desc: [
-      "Trained a ResNet ensemble on 50K+ images achieving 92% accuracy.",
-      "Built augmentation pipelines and automated evaluation workflows supporting model generalization across vehicle types.",
+      "100K MS MARCO passages indexed with Sentence Transformers and FAISS.",
+      "FastAPI backend with Next.js frontend for sub-second semantic search.",
     ],
+    links: {
+      repo: "https://github.com/vanshikadian/semantic-search-engine",
+    },
   },
+  {
+    id: "codenet",
+    featured: false,
+    name: "CodeNet Code Similarity",
+    subtitle: "ML · Code",
+    tech: ["Python", "AST", "scikit-learn", "CodeBERT"],
+    desc: [
+      "Structure-aware code similarity on Project CodeNet.",
+      "Token n-grams plus AST features, benchmarked against TF-IDF and CodeBERT.",
+    ],
+    links: {
+      repo: "https://github.com/vanshikadian/codenet-code-similarity",
+    },
+  },
+  {
+    id: "patient-matching",
+    featured: false,
+    name: "Patient Identity Matching",
+    subtitle: "Health · ML",
+    tech: ["Python", "scikit-learn", "FastAPI", "LLMs"],
+    desc: [
+      "Hybrid ML record matching with optional LLM fallback for edge cases.",
+    ],
+    links: {
+      repo: "https://github.com/vanshikadian/patient-identity-matching-system",
+    },
+  },
+  // TODO(vanshika): options market-making simulator — uncomment when repo is ready
+  // {
+  //   id: "options-simulator",
+  //   featured: false,
+  //   name: "Options Market-Making Simulator",
+  //   subtitle: "Quant · Trading",
+  //   tech: ["Python"],
+  //   desc: [],
+  //   links: { repo: "" },
+  // },
 ];
 
 export default function ProjectsWindow() {
-  const [expanded, setExpanded] = useState<string | null>("kohler");
+  const [expanded, setExpanded] = useState<string | null>("spreadlab");
 
   return (
     <div className="h-full flex flex-col">
@@ -170,7 +240,7 @@ export default function ProjectsWindow() {
                         </li>
                       ))}
                     </ul>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1.5 mb-3">
                       {p.tech.map((t) => (
                         <span
                           key={t}
@@ -184,22 +254,33 @@ export default function ProjectsWindow() {
                           {t}
                         </span>
                       ))}
-                      {"liveUrl" in p && p.liveUrl && (
-                        <a
-                          href={p.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="px-2.5 py-0.5 rounded text-[11.5px] transition-colors"
-                          style={{
-                            background: "rgba(255,255,255,0.08)",
-                            color: "rgba(255,255,255,0.78)",
-                            border: "1px solid rgba(255,255,255,0.14)",
-                          }}
-                        >
-                          Open live app ↗
-                        </a>
-                      )}
                     </div>
+                    {p.links && (p.links.live || p.links.repo) && (
+                      <div className="flex gap-3">
+                        {p.links.live && (
+                          <a
+                            href={p.links.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-instrument text-[12px] transition-colors"
+                            style={{ color: "rgba(191,106,74,0.8)" }}
+                          >
+                            live ↗
+                          </a>
+                        )}
+                        {p.links.repo && (
+                          <a
+                            href={p.links.repo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-instrument text-[12px] transition-colors"
+                            style={{ color: "rgba(255,255,255,0.4)" }}
+                          >
+                            repo ↗
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               )}

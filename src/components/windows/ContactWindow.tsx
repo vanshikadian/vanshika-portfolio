@@ -84,19 +84,15 @@ export default function ContactWindow() {
       <div className="space-y-2 mb-6 text-[13px]">
         <div className="flex gap-3">
           <span className="w-24 shrink-0 text-[12px]" style={{ color: "rgba(255,255,255,0.35)" }}>open to</span>
-          <span>swe · mle · data engineering</span>
+          <span>data science · applied ml · quant research · forward deployed</span>
         </div>
         <div className="flex gap-3">
-          <span className="w-24 shrink-0 text-[12px]" style={{ color: "rgba(255,255,255,0.35)" }}>start date</span>
-          <span>may 2026</span>
+          <span className="w-24 shrink-0 text-[12px]" style={{ color: "rgba(255,255,255,0.35)" }}>timeline</span>
+          <span>summer 2027 internships</span>
         </div>
         <div className="flex gap-3">
           <span className="w-24 shrink-0 text-[12px]" style={{ color: "rgba(255,255,255,0.35)" }}>location</span>
-          <span>open to anywhere</span>
-        </div>
-        <div className="flex gap-3">
-          <span className="w-24 shrink-0 text-[12px]" style={{ color: "rgba(255,255,255,0.35)" }}>sponsorship</span>
-          <span>requires opt / h-1b</span>
+          <span>east lansing, open to relocate</span>
         </div>
       </div>
 

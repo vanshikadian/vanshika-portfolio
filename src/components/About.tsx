@@ -59,19 +59,19 @@ export default function About() {
         >
           {/* Body text */}
           <p className="font-instrument text-base md:text-[17px] text-near-black/65 leading-relaxed max-w-lg mb-10 md:mb-0">
-            I&apos;m a senior at Michigan State studying CS and Cognitive Science.
+            I&apos;m a data science grad student at Michigan State, completing a B.S. in Computer Science in May 2026.
             I&apos;ve built ML pipelines at Bosch, backend infrastructure at
-            Waggoner Financial, and a multi-agent AI system for Kohler Co.
-            that optimizes supply chain decisions across 100+ variables.
+            Waggoner Financial, and a multi-agent supply chain system for Kohler Co.
+            My work is in statistics, modeling, and applied ML for real decisions.
           </p>
 
           {/* Aside — quick facts */}
           <div className="flex flex-col gap-5 shrink-0">
             {[
-              ["Degree", "B.S. Computer Science + Cognitive Science"],
+              ["Degree", "M.S. Data Science / B.S. CS + Cognitive Science"],
               ["Institution", "Michigan State University"],
-              ["Graduation", "May 2026"],
-              ["Status", "Seeking full-time SWE / MLE roles"],
+              ["Graduation", "M.S. May 2028 · B.S. May 2026"],
+              ["Status", "seeking summer 2027 internships"],
             ].map(([label, value]) => (
               <div key={label} className="flex flex-col gap-0.5">
                 <span className="font-instrument text-[10px] text-muted uppercase tracking-[0.18em]">{label}</span>

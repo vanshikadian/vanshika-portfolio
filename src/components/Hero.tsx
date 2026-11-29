@@ -15,8 +15,9 @@ const lineVariants = {
 const stats = [
   { value: 4, suffix: "+", label: "Internships" },
   { value: 3.8, suffix: "", label: "GPA", isDecimal: true },
-  { value: 20, suffix: "K+", label: "Users" },
-  { value: 7, suffix: "×", label: "Dean's List" },
+  // TODO(vanshika): confirm app user count before re-enabling this stat
+  // { value: 20, suffix: "K+", label: "Users" },
+  { value: 8, suffix: "×", label: "Dean's List" },
 ];
 
 function CountUp({ value, suffix, isDecimal, delay }: {
@@ -69,11 +70,11 @@ export default function Hero() {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-forest" />
             </span>
             <span className="font-instrument text-[13px] text-near-black/65">
-              Open to work · May 2026
+              open to work · summer 2027 internships
             </span>
           </div>
           <span className="font-instrument text-[11px] text-muted/40 hidden md:block tracking-[0.2em] uppercase">
-            CS · Cognitive Science · MSU
+            Computer Science · MSU
           </span>
         </motion.div>
 
@@ -132,9 +133,9 @@ export default function Hero() {
           {/* Left: description + CTAs */}
           <div className="shrink-0">
             <p className="font-instrument text-[15px] text-muted leading-relaxed mb-7 max-w-xs">
-              CS + Cognitive Science @ Michigan State
+              MS Data Science @ Michigan State
               <br />
-              Graduating May 2026 · Open to full-time
+              seeking summer 2027 internships
             </p>
             <div className="flex items-center gap-3">
               <a

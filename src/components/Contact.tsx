@@ -39,9 +39,9 @@ export default function Contact() {
 
           {/* Subtext */}
           <p className="font-instrument text-parchment/35 text-[15px] max-w-lg mb-14 leading-relaxed">
-            Open to SWE · MLE · Data Engineering roles
+            data science · applied ML · quant research · forward deployed
             <br />
-            Graduating May 2026 · Requires OPT/H-1B sponsorship
+            seeking summer 2027 internships · east lansing, open to relocate
           </p>
 
           {/* Email button */}

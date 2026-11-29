@@ -31,9 +31,9 @@ const EXPERIENCE = [
     period: "Apr 2025–Present",
     location: "East Lansing, MI",
     bullets: [
-      "Built standardized geopolitical datasets spanning 190 countries integrating economic, military, and diplomatic indicators",
-      "Developed ETL pipelines merging structured data with unstructured PDFs to enable retrieval-augmented workflows",
-      "Applied clustering + NLP to identify geopolitical risk patterns across longitudinal datasets",
+      "Built geopolitical risk research pipelines spanning 190 countries, integrating economic, military, and diplomatic indicators",
+      "Developed ETL pipelines merging structured data with unstructured PDFs for retrieval-augmented generation (RAG)",
+      "Applied NLP and clustering to identify risk patterns across longitudinal datasets",
     ],
   },
   {
@@ -53,7 +53,8 @@ const EXPERIENCE = [
     period: "May–Sep 2024",
     location: "East Lansing, MI",
     bullets: [
-      "Developed cross-platform React Native + Firebase app serving 20,000+ incoming students",
+      // TODO(vanshika): confirm app user count before publishing
+      "Developed cross-platform React Native + Firebase app for MSU incoming students",
       "Implemented analytics-driven navigation increasing event participation 25%",
       "Executed end-to-end QA across iOS + Android using Xcode + Android Studio",
     ],

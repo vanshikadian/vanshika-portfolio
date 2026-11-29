@@ -21,36 +21,38 @@ export default function AboutWindow() {
         vanshika kadian
       </h1>
       <p className="text-[12px] mb-6" style={{ color: "rgba(255,255,255,0.42)" }}>
-        cs + cognitive science @ michigan state · honors college · gpa 3.8
+        ms data science @ michigan state · computer science undergrad · honors college · gpa 3.8
       </p>
 
       <div className="space-y-5">
-        <Section label="graduating">
-          <p>may 2026 · open to full-time swe / mle roles</p>
-          <p className="text-[12px] mt-0.5" style={{ color: "rgba(255,255,255,0.45)" }}>requires opt / h-1b sponsorship</p>
+        <Section label="degrees">
+          <p>ms data science, may 2028</p>
+          <p className="mt-0.5">bs cs + cognitive science, may 2026</p>
         </Section>
 
         <Section label="what i build">
-          <p>ml pipelines · backend apis · multi-agent ai systems</p>
+          <p>data models · ml pipelines · quant systems · backend apis</p>
         </Section>
 
         <Section label="where i've done it">
-          <p>kohler co · bosch · waggoner financial · elsamex · msu</p>
+          <p>kohler co · bosch · waggoner financial · jmc research · elsamex</p>
         </Section>
 
         <Section label="fun stuff">
           <ul className="space-y-1">
             <li>🏊&nbsp; national-level competitive swimmer</li>
-            <li>🏠&nbsp; resident assistant for 50 students</li>
-            <li>📱&nbsp; built an app 20,000 people actually use</li>
-            <li>🎓&nbsp; 7x dean&apos;s list </li>
+            {/* TODO(vanshika): confirm wording for new role below */}
+            <li>🏠&nbsp; graduate assistant, assistant community director supervising resident assistants at msu</li>
+            {/* TODO(vanshika): confirm app user count before showing this */}
+            {/* <li>📱&nbsp; built an app 20,000 people actually use</li> */}
+            <li>🎓&nbsp; 8x dean&apos;s list</li>
             <li>🧠&nbsp; cognitive science minor because i think about how people think</li>
           </ul>
         </Section>
 
         <Section label="looking for">
-          <p>swe · mle · data engineering · anywhere</p>
-          <p className="text-[12px] mt-0.5" style={{ color: "rgba(255,255,255,0.45)" }}>open to relocate</p>
+          <p>data science · applied ml · quant research · forward deployed · summer 2027</p>
+          <p className="text-[12px] mt-0.5" style={{ color: "rgba(255,255,255,0.45)" }}>east lansing · open to relocate</p>
         </Section>
 
         <Section label="contact">
